@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P8 Space Physics End of Unit Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-area {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid #334155;
+            transition: all 0.2s ease;
+        }
+
+        .input-area:focus {
+            border-color: #38bdf8;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+        }
+
+        .timer-sticky {
+            position: sticky;
+            top: 1rem;
+            z-index: 50;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-sky-400 mb-2">P8 Space Physics End of Unit Assessment</h1>
+            <p class="text-slate-400">Topic: Stellar Evolution & Cosmology</p>
+        </header>
+
+        <!-- Timer -->
+        <div id="timerContainer" class="timer-sticky flex justify-center mb-6">
+            <div class="glass-panel px-6 py-3 rounded-full flex items-center space-x-4 shadow-xl border-sky-500/30">
+                <span class="text-sm uppercase tracking-widest text-slate-400">Time Remaining</span>
+                <span id="timerDisplay" class="text-2xl font-mono font-bold text-white">30:00</span>
+            </div>
+        </div>
+
+        <!-- Exam Paper -->
+        <div id="examPaper" class="space-y-8">
+            
+            <!-- Question 1 -->
+            <div class="glass-panel p-6 rounded-xl shadow-lg border-l-4 border-l-sky-500">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-semibold">Question 1</h2>
+                    <span class="bg-slate-800 px-2 py-1 rounded text-xs text-slate-300">6 Marks</span>
+                </div>
+                <p class="text-slate-200 mb-4 italic">Astronomers are observing a region of space where a new star is beginning to form from a cloud of gas and dust. Explain how a star is formed.</p>
+                <textarea id="q1" class="input-area w-full h-32 p-4 rounded-lg text-slate-200" placeholder="Type your answer here..."></textarea>
+                <div id="feedback-q1" class="mt-4 p-3 rounded-lg hidden"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="glass-panel p-6 rounded-xl shadow-lg border-l-4 border-l-purple-500">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-semibold">Question 2</h2>
+                    <span class="bg-slate-800 px-2 py-1 rounded text-xs text-slate-300">6 Marks</span>
+                </div>
+                <p class="text-slate-200 mb-4 italic">A scientist is studying a star that is much larger than our Sun and is nearing the end of its life cycle. Explain the stages in the end of life of a massive star.</p>
+                <textarea id="q2" class="input-area w-full h-32 p-4 rounded-lg text-slate-200" placeholder="Type your answer here..."></textarea>
+                <div id="feedback-q2" class="mt-4 p-3 rounded-lg hidden"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="glass-panel p-6 rounded-xl shadow-lg border-l-4 border-l-red-500">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-semibold">Question 3</h2>
+                    <span class="bg-slate-800 px-2 py-1 rounded text-xs text-slate-300">4 Marks</span>
+                </div>
+                <p class="text-slate-200 mb-4 italic">Light from distant galaxies appears red-shifted when observed from Earth. Explain what red-shift is and what it tells scientists about the universe.</p>
+                <textarea id="q3" class="input-area w-full h-32 p-4 rounded-lg text-slate-200" placeholder="Type your answer here..."></textarea>
+                <div id="feedback-q3" class="mt-4 p-3 rounded-lg hidden"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="glass-panel p-6 rounded-xl shadow-lg border-l-4 border-l-amber-500">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-semibold">Question 4</h2>
+                    <span class="bg-slate-800 px-2 py-1 rounded text-xs text-slate-300">4 Marks</span>
+                </div>
+                <p class="text-slate-200 mb-4 italic">A documentary describes how the universe began billions of years ago. Explain what is meant by the Big Bang theory.</p>
+                <textarea id="q4" class="input-area w-full h-32 p-4 rounded-lg text-slate-200" placeholder="Type your answer here..."></textarea>
+                <div id="feedback-q4" class="mt-4 p-3 rounded-lg hidden"></div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="glass-panel p-6 rounded-xl shadow-lg border-l-4 border-l-emerald-500">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-semibold">Question 5</h2>
+                    <span class="bg-slate-800 px-2 py-1 rounded text-xs text-slate-300">4 Marks</span>
+                </div>
+                <p class="text-slate-200 mb-4 italic">Scientists have discovered that the expansion of the universe is accelerating. Explain what is meant by dark energy and its effect on the universe.</p>
+                <textarea id="q5" class="input-area w-full h-32 p-4 rounded-lg text-slate-200" placeholder="Type your answer here..."></textarea>
+                <div id="feedback-q5" class="mt-4 p-3 rounded-lg hidden"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex justify-center pb-12">
+                <button onclick="submitExam()" id="submitBtn" class="bg-sky-600 hover:bg-sky-500 text-white font-bold py-4 px-12 rounded-full transition shadow-lg shadow-sky-900/20 text-lg">
+                    Submit Assessment
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Modal/Section -->
+        <div id="resultsSection" class="hidden glass-panel p-8 rounded-2xl shadow-2xl border-2 border-sky-500 mb-12">
+            <h2 class="text-3xl font-bold text-center mb-6">Assessment Results</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 text-center">
+                <div class="p-4 bg-slate-800/50 rounded-xl">
+                    <p class="text-slate-400 text-sm uppercase">Total Score</p>
+                    <p id="totalScore" class="text-4xl font-bold text-white">0/24</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-xl">
+                    <p class="text-slate-400 text-sm uppercase">Percentage</p>
+                    <p id="percentage" class="text-4xl font-bold text-sky-400">0%</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-xl">
+                    <p class="text-slate-400 text-sm uppercase">Grade</p>
+                    <p id="grade" class="text-4xl font-bold text-amber-400">-</p>
+                </div>
+            </div>
+            <button onclick="window.location.reload()" class="w-full py-3 bg-slate-700 hover:bg-slate-600 rounded-lg font-semibold transition">
+                Retake Assessment
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Timer Logic
+        let timeRemaining = 30 * 60; // 30 minutes
+        let timerInterval;
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            document.getElementById('timerDisplay').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeRemaining < 300) {
+                document.getElementById('timerDisplay').classList.add('text-red-500');
+            }
+        }
+
+        // Marking Logic
+        const markingScheme = [
+            {
+                id: 'q1',
+                maxMarks: 6,
+                keywords: [
+                    { word: 'gravity', mark: 1, feedback: 'Mentioned gravitational pull/attraction.' },
+                    { word: 'nebula', mark: 1, feedback: 'Identified the starting cloud as a nebula.' },
+                    { word: 'protostar', mark: 1, feedback: 'Recognized the formation of a protostar.' },
+                    { word: 'hydrogen', mark: 1, feedback: 'Mentioned hydrogen atoms/gas.' },
+                    { word: 'fusion', mark: 1, feedback: 'Explained nuclear fusion starting.' },
+                    { word: 'temperature', mark: 1, feedback: 'Mentioned high temperature or pressure increase.' }
+                ]
+            },
+            {
+                id: 'q2',
+                maxMarks: 6,
+                keywords: [
+                    { word: 'supergiant', mark: 1, feedback: 'Expansion into a red supergiant.' },
+                    { word: 'supernova', mark: 1, feedback: 'Explosion known as a supernova.' },
+                    { word: 'neutron', mark: 1, feedback: 'Formation of a neutron star.' },
+                    { word: 'black hole', mark: 1, feedback: 'Formation of a black hole (if mass high enough).' },
+                    { word: 'iron', mark: 1, feedback: 'Fusing heavier elements/iron core.' },
+                    { word: 'collapse', mark: 1, feedback: 'Gravitational collapse mentioned.' }
+                ]
+            },
+            {
+                id: 'q3',
+                maxMarks: 4,
+                keywords: [
+                    { word: 'wavelength', mark: 1, feedback: 'Explained wavelength increase or shifting to red end.' },
+                    { word: 'away', mark: 1, feedback: 'Galaxies moving away from us.' },
+                    { word: 'expanding', mark: 1, feedback: 'Universe is expanding.' },
+                    { word: 'speed', mark: 1, feedback: 'More distant galaxies move faster.' }
+                ]
+            },
+            {
+                id: 'q4',
+                maxMarks: 4,
+                keywords: [
+                    { word: 'hot', mark: 1, feedback: 'Universe started very hot.' },
+                    { word: 'dense', mark: 1, feedback: 'Universe started very dense.' },
+                    { word: 'point', mark: 1, feedback: 'Started from a single point/singularity.' },
+                    { word: 'explosion', mark: 1, feedback: 'Description of an "explosion" or rapid expansion.' }
+                ]
+            },
+            {
+                id: 'q5',
+                maxMarks: 4,
+                keywords: [
+                    { word: 'accelerating', mark: 1, feedback: 'Correctly identified accelerated expansion.' },
+                    { word: 'unknown', mark: 1, feedback: 'Mentioned it is a mysterious or unknown force/energy.' },
+                    { word: 'outward', mark: 1, feedback: 'Force acting against gravity.' },
+                    { word: 'pressure', mark: 1, feedback: 'Reference to vacuum energy or negative pressure.' }
+                ]
+            }
+        ];
+
+        function calculateGrade(percentage) {
+            if (percentage < 10) return "U";
+            if (percentage < 20) return "Grade 1";
+            if (percentage < 30) return "Grade 2";
+            if (percentage < 40) return "Grade 3";
+            if (percentage < 45) return "Grade 4";
+            if (percentage < 50) return "Grade 5";
+            if (percentage < 60) return "Grade 6";
+            if (percentage < 70) return "Grade 7";
+            if (percentage < 75) return "Grade 8";
+            return "Grade 9";
+        }
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            let totalMarks = 0;
+            const totalPossible = 24;
+
+            markingScheme.forEach(item => {
+                const answer = document.getElementById(item.id).value.toLowerCase();
+                let marksEarned = 0;
+                let feedbackHtml = '<ul class="list-disc pl-5 space-y-1 text-sm">';
+                
+                item.keywords.forEach(k => {
+                    if (answer.includes(k.word.toLowerCase())) {
+                        marksEarned += k.mark;
+                        feedbackHtml += `<li class="text-emerald-400">✓ ${k.feedback} (+${k.mark})</li>`;
+                    } else {
+                        feedbackHtml += `<li class="text-slate-400">✗ Missing point: ${k.feedback}</li>`;
+                    }
+                });
+
+                feedbackHtml += '</ul>';
+                
+                const feedbackDiv = document.getElementById(`feedback-${item.id}`);
+                feedbackDiv.classList.remove('hidden');
+                feedbackDiv.classList.add('bg-slate-900/80');
+                feedbackDiv.innerHTML = `
+                    <p class="font-bold mb-2">Examiner Score: ${marksEarned}/${item.maxMarks}</p>
+                    ${feedbackHtml}
+                `;
+
+                totalMarks += marksEarned;
+                document.getElementById(item.id).disabled = true;
+            });
+
+            const percentage = Math.round((totalMarks / totalPossible) * 100);
+            const grade = calculateGrade(percentage);
+
+            document.getElementById('totalScore').innerText = `${totalMarks}/${totalPossible}`;
+            document.getElementById('percentage').innerText = `${percentage}%`;
+            document.getElementById('grade').innerText = grade;
+
+            document.getElementById('resultsSection').classList.remove('hidden');
+            document.getElementById('submitBtn').classList.add('hidden');
+            document.getElementById('timerContainer').classList.add('hidden');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
